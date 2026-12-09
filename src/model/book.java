@@ -2,15 +2,18 @@ package model;
 
 public class book {
 	
-	private String isbn;
+	private String isbn;//식별자
 	private String title;//제목
 	private String author;//저자
 	private String pub;//출판사
 	private int price;//가격
 	private String link;//관련링크
-	private String image;//이미지
-	private String desc;//설명
+	private String image;//이미지,필수아님
+	private String desc;//설명,필수아님
 	private boolean pre;//존재하나?
+	
+	private boolean is_rent;//지금 렌트하고 있는가
+	private rent cur_rent;//렌트 중이라면 그 렌트는 무엇인가//렌트 객체가 아닌 렌트식별자로 교체 검토
 	
 	public book() {
 		// TODO Auto-generated constructor stub
@@ -50,6 +53,14 @@ public class book {
 
 	public boolean isPre() {
 		return pre;
+	}
+
+	public rent getCur_rent() {
+		return cur_rent;
+	}
+
+	public boolean isRent() {
+		return is_rent;
 	}
 	
 	

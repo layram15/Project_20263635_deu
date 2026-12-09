@@ -43,6 +43,13 @@ public class DBconnectorManager {
 		
 	}
 	
+	/**
+	 * method:connectJDBC()
+	 * 1:success
+	 * -1:SQL_exc
+	 * 0:classNotFound
+	 * @return
+	 */
 	public int connectJDBC() //throws SQLException, ClassNotFoundException//연결시도. 에러발생시 호출쪽으로 넘김
 	{
 		try {
@@ -72,13 +79,22 @@ public class DBconnectorManager {
 	        rs = st.executeQuery(SQL);
 	    } 
 	    catch (SQLException e) {
-	        JOptionPane.showMessageDialog(null, "입력하신 데이터를 다시한번 확인해주세요", "문법 오류", JOptionPane.ERROR_MESSAGE);
+	        //JOptionPane.showMessageDialog(null, "입력하신 데이터를 다시한번 확인해주세요", "문법 오류", JOptionPane.ERROR_MESSAGE);
 	        return null;
 	    }
 
 	    return rs;
 	}
 	
+	/**
+	 * method:insertDATA()
+	 * -1:SQL_exc
+	 * 0:notInsert
+	 * 1~:insertCount
+	 * @param SQL
+	 * @param data
+	 * @return
+	 */
 	public int insertDATA(String SQL,Object... data)//...은 여럿의 매개변수를 가질수있다
 	{
 		int result = 0;
@@ -102,6 +118,13 @@ public class DBconnectorManager {
 	    return result;
 	}
 	
+	/**
+	 * method:updateDATA()
+	 * -1:SQL_exc
+	 * @param SQL
+	 * @param data
+	 * @return
+	 */
 	public int updateDATA(String SQL, Object... data)//업데이트 psmt 버전
 	{
 		int result = 0;
@@ -126,6 +149,13 @@ public class DBconnectorManager {
 	    return result;
 	}
 	
+	/**
+	 * method:deleteRow()
+	 * -1:SQL_exc
+	 * @param SQL
+	 * @param id
+	 * @return
+	 */
 	public int deleteRow(String SQL, String id)
 	{
 		int result = 0;
@@ -139,7 +169,8 @@ public class DBconnectorManager {
 			psmt.close();
 		}
 	    catch (SQLException e) {
-	        e.printStackTrace();
+	        //e.printStackTrace();
+	    	return -1;
 	    }
 		return result;
 	}

@@ -1,32 +1,35 @@
 package model;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 public class rent {
 	
-	private int rent_id;
-	private user rent_user;
-	private List<book> book;
-	private LocalDate rent_date;
-	private LocalDate due_date;
-	private boolean is_return = false;
-	private LocalDate rent_return_date;
+	private int rent_id;//렌트번호
+	private int rent_uid;//렌트 회원 식별자
+	private List<String> isbn_list;//렌트 도서 식별자 모음
+	
+	private LocalDate rent_date;//렌트일
+	private LocalDate due_date;//반납일
+	private boolean is_return = false;//반납여부
+	private LocalDate rent_return_date;//반납된 날짜
 	
 	public rent() {
 		// TODO Auto-generated constructor stub
+		isbn_list = new ArrayList<String>();
 	}
 
 	public int getRent_id() {
 		return rent_id;
 	}
 
-	public user getRent_user() {
-		return rent_user;
+	public int getRent_uid() {
+		return rent_uid;
 	}
 
-	public List<book> getBook() {
-		return book;
+	public List<String> getIsbn_list() {
+		return isbn_list;
 	}
 
 	public LocalDate getRent_date() {
@@ -43,6 +46,11 @@ public class rent {
 
 	public LocalDate getRent_return_date() {
 		return rent_return_date;
+	}
+	
+	public boolean isOverDue()//연체인가?
+	{
+		return false;//이후에 연체 연산식 적용
 	}
 	
 }
