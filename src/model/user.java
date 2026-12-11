@@ -1,6 +1,5 @@
 package model;
 
-import java.sql.Date;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -16,13 +15,33 @@ public class user {
 	private String image;//사진, 필수아님
 	private LocalDate regist;//등록일
 	private LocalDate withdrawal;//탈퇴일
-	private int cur_rent_count = 0;//현재 대여중인 도서 수//필요할까? 렌트 리스트의 길이를 사용하면 대체 가능해 보이는데, 일단 보류
+	private int cur_rent_stat;//현재 대여 상태 0: 대여가능 1: 대여중 2:연체
 	private List<rent> cur_rents;//현재 렌트 리스트//렌트 객체가 아닌 식별자로 교체 검토
 	
 
-	public user() {
+	public user(int p_id, String p_name, LocalDate p_birth, String p_phone, String p_sex, String p_email,
+			String p_image, LocalDate p_regist) {
 		// TODO Auto-generated constructor stub
 		cur_rents = new ArrayList<rent>();
+		id = p_id;
+		name = p_name;
+		birth = p_birth;
+		phone = p_phone;
+		sex = p_sex;
+		email = p_email;
+		image = p_image;
+		regist = p_regist;
+		cur_rent_stat = 0;
+	}
+	
+	public void setRent(rent p_rent)
+	{
+		if(cur_rents.size() >= 3)
+		{
+			
+		}
+		cur_rents.add(p_rent);
+		cur_rent_stat = 1;
 	}
 
 	public int getId() {
@@ -60,13 +79,13 @@ public class user {
 	public LocalDate getWithdrawal() {
 		return withdrawal;
 	}
-
-	public int getCur_rent_count() {
-		return cur_rent_count;
-	}
 	
 	public List<rent> getCur_rents() {
 		return cur_rents;
+	}
+
+	public int getCur_rent_stat() {
+		return cur_rent_stat;
 	}
 	
 }

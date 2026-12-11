@@ -20,6 +20,7 @@ public class bookManager {
 	public List<book> searchBook(int catergory, String str)//다중검색
 	{
 		//검색로직
+		
 		return null;//검색 결과 리턴
 	}
 	
@@ -53,5 +54,16 @@ public class bookManager {
 	{
 		return false;
 	}
+	
+	public void updateBook(String isbn)
+	{
+		
+	}
+	
+	public boolean integrityBook()//입력 전 파라미터
+	{
+		return true;
+	}
+	
 
 }

@@ -37,6 +37,11 @@ public class rentManager {
 		
 	}
 	
+	public rent getRent(int rent_id)
+	{
+		return null;
+	}
+	
 	public boolean checkRent(String isbn)//대여 가능 여부
 	{
 		return true;

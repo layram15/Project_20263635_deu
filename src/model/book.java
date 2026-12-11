@@ -15,8 +15,24 @@ public class book {
 	private boolean is_rent;//지금 렌트하고 있는가
 	private rent cur_rent;//렌트 중이라면 그 렌트는 무엇인가//렌트 객체가 아닌 렌트식별자로 교체 검토
 	
-	public book() {
+	public book(String p_isbn, String p_title, String p_autor,
+			String p_pub, int p_price, String p_link, String p_image, String p_desc) {
 		// TODO Auto-generated constructor stub
+		isbn = p_isbn;
+		title = p_title;
+		author = p_autor;
+		pub = p_pub;
+		price = p_price;
+		link = p_link;
+		image = p_image;
+		desc = p_desc;
+		pre = true;
+	}
+	
+	public void setRent(rent p_rent)
+	{
+		cur_rent = p_rent;
+		is_rent = true;
 	}
 
 	public String getIsbn() {

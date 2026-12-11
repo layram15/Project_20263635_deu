@@ -15,10 +15,15 @@ public class rent {
 	private boolean is_return = false;//반납여부
 	private LocalDate rent_return_date;//반납된 날짜
 	
-	public rent() {
+	public rent(int p_rent_id, int p_uid, String p_isbn, LocalDate p_rentDate) {
 		// TODO Auto-generated constructor stub
 		isbn_list = new ArrayList<String>();
+		rent_id = p_rent_id;
+		rent_uid = p_uid;
+		isbn_list.add(p_isbn);
+		
 	}
+	
 
 	public int getRent_id() {
 		return rent_id;
@@ -30,6 +35,11 @@ public class rent {
 
 	public List<String> getIsbn_list() {
 		return isbn_list;
+	}
+	
+	public int getRentCount()
+	{
+		return isbn_list.size();
 	}
 
 	public LocalDate getRent_date() {

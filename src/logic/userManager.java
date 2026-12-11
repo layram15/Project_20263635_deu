@@ -17,6 +17,11 @@ public class userManager {
 		dm = p_dm;
 	}
 	
+	public boolean integrityUser()//정보 파라미터
+	{
+		return true;
+	}
+	
 	public List<user> searchuser(int catergory, String str)
 	{
 		//검색로직
@@ -28,9 +33,30 @@ public class userManager {
 		
 	}
 	
-	public void checkuser()
+	public boolean existUser(int uid)
+	{
+		return true;
+	}
+	
+	
+	public user getUser(int uid)
+	{
+		return null;
+	}
+	
+	public void outUser(int uid)
 	{
 		
+	}
+	
+	public void updateUser(int uid)
+	{
+		
+	}
+	
+	public boolean verifyUser(int uid, String name, String Phone_num)
+	{
+		return true;
 	}
 
 }
