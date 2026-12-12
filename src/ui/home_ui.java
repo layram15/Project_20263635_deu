@@ -1,10 +1,64 @@
 package ui;
 
 import javax.swing.*;
+import java.awt.BorderLayout;
+import java.awt.GridLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+
+import javax.swing.border.EmptyBorder;
+import java.awt.CardLayout;
+import java.awt.Font;
 
 public class home_ui extends JFrame {
 	
 	public home_ui() {
+		setResizable(false);
+		setTitle("도서 관리 프로그램");
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		getContentPane().setLayout(new BorderLayout(0, 0));
+	    setSize(1200, 800);
+	    setLocationRelativeTo(null);
+
+		
+		JPanel sideBarPane = new JPanel();
+		sideBarPane.setForeground(new Color(255, 255, 255));
+		sideBarPane.setBorder(new EmptyBorder(100, 5, 100, 5));
+		sideBarPane.setBackground(new Color(255, 255, 255));
+		getContentPane().add(sideBarPane, BorderLayout.EAST);
+		sideBarPane.setLayout(new GridLayout(5,1));
+		sideBarPane.setPreferredSize(new Dimension(150,50));
+		
+		JButton intoBook = new JButton("도서");
+		intoBook.setBackground(new Color(255, 255, 255));
+		intoBook.setFont(new Font("굴림", Font.BOLD, 15));
+		sideBarPane.add(intoBook);
+		
+		JButton intoUser = new JButton("회원");
+		intoUser.setBackground(new Color(255, 255, 255));
+		intoUser.setFont(new Font("굴림", Font.BOLD, 15));
+		sideBarPane.add(intoUser);
+		
+		JButton intoRent = new JButton("대여");
+		intoRent.setBackground(new Color(255, 255, 255));
+		intoRent.setFont(new Font("굴림", Font.BOLD, 15));
+		sideBarPane.add(intoRent);
+		
+		JButton intoAdd = new JButton("등록");
+		intoAdd.setBackground(new Color(255, 255, 255));
+		intoAdd.setFont(new Font("굴림", Font.BOLD, 15));
+		sideBarPane.add(intoAdd);
+		
+		JButton intoReturn = new JButton("반납");
+		intoReturn.setBackground(new Color(255, 255, 255));
+		intoReturn.setFont(new Font("굴림", Font.BOLD, 15));
+		sideBarPane.add(intoReturn);
+		
+		JPanel cardPane = new JPanel();
+		getContentPane().add(cardPane, BorderLayout.CENTER);
+		cardPane.setLayout(new CardLayout(0, 0));
+		setVisible(true);
 		// TODO Auto-generated constructor stub
 	}
+	
 }
