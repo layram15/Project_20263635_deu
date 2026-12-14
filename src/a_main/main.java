@@ -17,7 +17,7 @@ public class main {
 		userManager um = new userManager(dm);
 		rentManager rm = new rentManager(dm, bm, um);
 		
-		home_ui HOME = new home_ui();
+		home_ui HOME = new home_ui(bm, um, rm);
 	}
 
 }

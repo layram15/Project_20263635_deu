@@ -7,12 +7,18 @@ import java.awt.Color;
 import java.awt.Dimension;
 
 import javax.swing.border.EmptyBorder;
+
+import logic.bookManager;
+import logic.rentManager;
+import logic.userManager;
+
 import java.awt.CardLayout;
 import java.awt.Font;
 
 public class home_ui extends JFrame {
 	
-	public home_ui() {
+	
+	public home_ui(bookManager p_bm, userManager um, rentManager rm) {
 		setResizable(false);
 		setTitle("도서 관리 프로그램");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
