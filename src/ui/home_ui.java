@@ -3,6 +3,8 @@ package ui;
 import javax.swing.*;
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.Color;
 import java.awt.Dimension;
 
@@ -17,15 +19,26 @@ import java.awt.Font;
 
 public class home_ui extends JFrame {
 	
+	private book_ui bui;
+	private user_ui uui;
 	
-	public home_ui(bookManager p_bm, userManager um, rentManager rm) {
+	public home_ui(bookManager p_bm, userManager p_um, rentManager rm) {
 		setResizable(false);
 		setTitle("도서 관리 프로그램");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		getContentPane().setLayout(new BorderLayout(0, 0));
 	    setSize(1200, 800);
 	    setLocationRelativeTo(null);
+	    
+	    bui = new book_ui(p_bm);
+	    uui = new user_ui(p_um);
+	    CardLayout card = new CardLayout();
 
+		JPanel cardPane = new JPanel();
+		getContentPane().add(cardPane, BorderLayout.CENTER);
+		cardPane.setLayout(card);
+		cardPane.add(bui, "BOOK");
+		cardPane.add(uui, "USER");
 		
 		JPanel sideBarPane = new JPanel();
 		sideBarPane.setForeground(new Color(255, 255, 255));
@@ -38,11 +51,27 @@ public class home_ui extends JFrame {
 		JButton intoBook = new JButton("도서");
 		intoBook.setBackground(new Color(255, 255, 255));
 		intoBook.setFont(new Font("굴림", Font.BOLD, 15));
+		intoBook.addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				// TODO Auto-generated method stub
+				card.show(cardPane, "BOOK");
+			}
+		});
 		sideBarPane.add(intoBook);
 		
 		JButton intoUser = new JButton("회원");
 		intoUser.setBackground(new Color(255, 255, 255));
 		intoUser.setFont(new Font("굴림", Font.BOLD, 15));
+		intoUser.addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				// TODO Auto-generated method stub
+				card.show(cardPane, "USER");
+			}
+		});
 		sideBarPane.add(intoUser);
 		
 		JButton intoRent = new JButton("대여");
@@ -60,11 +89,13 @@ public class home_ui extends JFrame {
 		intoReturn.setFont(new Font("굴림", Font.BOLD, 15));
 		sideBarPane.add(intoReturn);
 		
-		JPanel cardPane = new JPanel();
-		getContentPane().add(cardPane, BorderLayout.CENTER);
-		cardPane.setLayout(new CardLayout(0, 0));
 		setVisible(true);
 		// TODO Auto-generated constructor stub
+	}
+	
+	public void setUi(book_ui p_bui)
+	{
+		bui = p_bui;
 	}
 	
 }
