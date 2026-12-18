@@ -25,6 +25,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 import javax.swing.JScrollPane;
+import javax.swing.border.LineBorder;
 
 public class book_ui extends JPanel {
 	
@@ -38,6 +39,7 @@ public class book_ui extends JPanel {
 		setLayout(new BorderLayout(0, 0));
 		
 		JPanel view_pane = new JPanel();
+		view_pane.setBorder(new LineBorder(new Color(0, 0, 0)));
 		view_pane.setBackground(new Color(255, 255, 255));
 		add(view_pane, BorderLayout.CENTER);
 		
@@ -70,6 +72,7 @@ public class book_ui extends JPanel {
 		info_pan.setLayout(new BorderLayout(0, 0));
 		
 		JPanel label_area_pan = new JPanel();
+		label_area_pan.setBorder(new LineBorder(new Color(0, 0, 0)));
 		label_area_pan.setBackground(new Color(255, 255, 255));
 		info_pan.add(label_area_pan, BorderLayout.CENTER);
 		GridBagLayout gbl_label_area_pan = new GridBagLayout();

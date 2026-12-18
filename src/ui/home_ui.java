@@ -21,8 +21,9 @@ public class home_ui extends JFrame {
 	
 	private book_ui bui;
 	private user_ui uui;
+	private rent_ui rui;
 	
-	public home_ui(bookManager p_bm, userManager p_um, rentManager rm) {
+	public home_ui(bookManager p_bm, userManager p_um, rentManager p_rm) {
 		setResizable(false);
 		setTitle("도서 관리 프로그램");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -32,6 +33,7 @@ public class home_ui extends JFrame {
 	    
 	    bui = new book_ui(p_bm);
 	    uui = new user_ui(p_um);
+	    rui = new rent_ui(p_rm);
 	    CardLayout card = new CardLayout();
 
 		JPanel cardPane = new JPanel();
@@ -39,6 +41,7 @@ public class home_ui extends JFrame {
 		cardPane.setLayout(card);
 		cardPane.add(bui, "BOOK");
 		cardPane.add(uui, "USER");
+		cardPane.add(rui, "RENT");
 		
 		JPanel sideBarPane = new JPanel();
 		sideBarPane.setForeground(new Color(255, 255, 255));
@@ -50,7 +53,7 @@ public class home_ui extends JFrame {
 		
 		JButton intoBook = new JButton("도서");
 		intoBook.setBackground(new Color(255, 255, 255));
-		intoBook.setFont(new Font("굴림", Font.BOLD, 15));
+		intoBook.setFont(new Font("굴림", Font.BOLD, 23));
 		intoBook.addActionListener(new ActionListener() {
 			
 			@Override
@@ -63,7 +66,7 @@ public class home_ui extends JFrame {
 		
 		JButton intoUser = new JButton("회원");
 		intoUser.setBackground(new Color(255, 255, 255));
-		intoUser.setFont(new Font("굴림", Font.BOLD, 15));
+		intoUser.setFont(new Font("굴림", Font.BOLD, 23));
 		intoUser.addActionListener(new ActionListener() {
 			
 			@Override
@@ -76,17 +79,25 @@ public class home_ui extends JFrame {
 		
 		JButton intoRent = new JButton("대여");
 		intoRent.setBackground(new Color(255, 255, 255));
-		intoRent.setFont(new Font("굴림", Font.BOLD, 15));
+		intoRent.setFont(new Font("굴림", Font.BOLD, 23));
+		intoRent.addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				// TODO Auto-generated method stub
+				card.show(cardPane, "RENT");
+			}
+		});
 		sideBarPane.add(intoRent);
 		
 		JButton intoAdd = new JButton("등록");
 		intoAdd.setBackground(new Color(255, 255, 255));
-		intoAdd.setFont(new Font("굴림", Font.BOLD, 15));
+		intoAdd.setFont(new Font("굴림", Font.BOLD, 23));
 		sideBarPane.add(intoAdd);
 		
 		JButton intoReturn = new JButton("반납");
 		intoReturn.setBackground(new Color(255, 255, 255));
-		intoReturn.setFont(new Font("굴림", Font.BOLD, 15));
+		intoReturn.setFont(new Font("굴림", Font.BOLD, 23));
 		sideBarPane.add(intoReturn);
 		
 		setVisible(true);
