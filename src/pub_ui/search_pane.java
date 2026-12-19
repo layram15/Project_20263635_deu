@@ -12,6 +12,7 @@ import java.awt.BorderLayout;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import java.awt.Color;
+import java.awt.Font;
 
 public class search_pane extends JPanel {
 	
@@ -26,6 +27,7 @@ public class search_pane extends JPanel {
 		setPreferredSize(new Dimension(950, 100));
 		setLayout(new BorderLayout(0, 0));
 		category_combo = new JComboBox<String>(category);
+		category_combo.setFont(new Font("굴림", Font.PLAIN, 20));
 		category_combo.setPreferredSize(new Dimension(180, 50));
 		category_combo.setBackground(new Color(255, 255, 255));
 		
@@ -35,6 +37,7 @@ public class search_pane extends JPanel {
 		search_txf.setPreferredSize(new Dimension(300, 50));
 		
 		search_btn = new JButton("검색");
+		search_btn.setFont(new Font("굴림", Font.PLAIN, 20));
 		search_btn.setBackground(new Color(255, 255, 255));
 		search_btn.setPreferredSize(new Dimension(100, 50));
 		add(search_btn, BorderLayout.EAST);

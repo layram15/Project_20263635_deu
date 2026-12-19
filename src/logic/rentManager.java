@@ -48,6 +48,16 @@ public class rentManager {
 		//return false;
 	}
 	
+	public bookManager getBM()
+	{
+		return bm;
+	}
+	
+	public userManager getUM()
+	{
+		return um;
+	}
+	
 	
 	
 

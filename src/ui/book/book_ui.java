@@ -1,31 +1,39 @@
-package ui;
+package ui.book;
 
-import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Dimension;
+
+import javax.swing.JPanel;
+import java.awt.BorderLayout;
+import javax.swing.border.EmptyBorder;
+
+import pub_ui.search_pane;
+
+import java.awt.Color;
+import java.awt.GridLayout;
+import java.awt.FlowLayout;
+import javax.swing.JLabel;
 import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
-import java.awt.GridLayout;
+
+import logic.bookManager;
+
 import java.awt.Insets;
+import javax.swing.JScrollBar;
+import java.awt.ScrollPane;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
-import javax.swing.JLabel;
-import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.border.EmptyBorder;
-
-import logic.userManager;
-import pub_ui.search_pane;
 import javax.swing.border.LineBorder;
 
-public class user_ui extends JPanel {
+public class book_ui extends JPanel {
 	
-	private userManager um;
+	private bookManager bm;
 	
-	public user_ui(userManager p_um) {
-		// TODO Auto-generated constructor stub
-		um = p_um;
+	public book_ui(bookManager p_bm) {
 		
+		bm = p_bm;
 		setBorder(new EmptyBorder(30, 50, 70, 50));
 		setSize(new Dimension(1050, 770));
 		setLayout(new BorderLayout(0, 0));
@@ -44,8 +52,18 @@ public class user_ui extends JPanel {
 		north_pane.setLayout(new GridLayout(2,1));
 		
 		
-		search_pane search = new search_pane(new String[] {"이름", "전화번호", "회원번호"});
-		
+		search_pane search = new search_pane(new String[] {"제목", "저자", "출판사"});
+		search.getSearchButton().addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				// TODO Auto-generated method stub
+				String category = search.getSelectedCategory();
+				String word = search.getKeyword();
+				//
+				search.clearTextField();
+			}
+		});
 		north_pane.add(search);
 		
 		JPanel info_pan = new JPanel();
@@ -64,38 +82,38 @@ public class user_ui extends JPanel {
 		gbl_label_area_pan.rowWeights = new double[]{0.0, Double.MIN_VALUE};
 		label_area_pan.setLayout(gbl_label_area_pan);
 		
-		JLabel lab_id = new JLabel("회원번호");
-		lab_id.setFont(new Font("굴림", Font.BOLD, 20));
-		GridBagConstraints gbc_lab_id = new GridBagConstraints();
-		gbc_lab_id.weightx = 1.0;
-		gbc_lab_id.gridheight = 2;
-		gbc_lab_id.fill = GridBagConstraints.HORIZONTAL;
-		gbc_lab_id.insets = new Insets(0, 0, 0, 5);
-		gbc_lab_id.gridx = 0;
-		gbc_lab_id.gridy = 0;
-		label_area_pan.add(lab_id, gbc_lab_id);
+		JLabel lab_isbn = new JLabel("ISBN");
+		lab_isbn.setFont(new Font("굴림", Font.BOLD, 20));
+		GridBagConstraints gbc_lab_isbn = new GridBagConstraints();
+		gbc_lab_isbn.weightx = 1.0;
+		gbc_lab_isbn.gridheight = 2;
+		gbc_lab_isbn.fill = GridBagConstraints.HORIZONTAL;
+		gbc_lab_isbn.insets = new Insets(0, 0, 0, 5);
+		gbc_lab_isbn.gridx = 0;
+		gbc_lab_isbn.gridy = 0;
+		label_area_pan.add(lab_isbn, gbc_lab_isbn);
 		
-		JLabel lab_name = new JLabel("이름");
-		lab_name.setFont(new Font("굴림", Font.BOLD, 20));
-		GridBagConstraints gbc_lab_name = new GridBagConstraints();
-		gbc_lab_name.weightx = 1.0;
-		gbc_lab_name.gridheight = 2;
-		gbc_lab_name.fill = GridBagConstraints.HORIZONTAL;
-		gbc_lab_name.insets = new Insets(0, 0, 0, 5);
-		gbc_lab_name.gridx = 1;
-		gbc_lab_name.gridy = 0;
-		label_area_pan.add(lab_name, gbc_lab_name);
+		JLabel lab_tit = new JLabel("제목");
+		lab_tit.setFont(new Font("굴림", Font.BOLD, 20));
+		GridBagConstraints gbc_lab_tit = new GridBagConstraints();
+		gbc_lab_tit.weightx = 1.0;
+		gbc_lab_tit.gridheight = 2;
+		gbc_lab_tit.fill = GridBagConstraints.HORIZONTAL;
+		gbc_lab_tit.insets = new Insets(0, 0, 0, 5);
+		gbc_lab_tit.gridx = 1;
+		gbc_lab_tit.gridy = 0;
+		label_area_pan.add(lab_tit, gbc_lab_tit);
 		
-		JLabel lab_phone = new JLabel("전화번호");
-		lab_phone.setFont(new Font("굴림", Font.BOLD, 20));
-		GridBagConstraints gbc_lab_phone = new GridBagConstraints();
-		gbc_lab_phone.weightx = 1.0;
-		gbc_lab_phone.gridheight = 2;
-		gbc_lab_phone.fill = GridBagConstraints.HORIZONTAL;
-		gbc_lab_phone.insets = new Insets(0, 0, 0, 5);
-		gbc_lab_phone.gridx = 2;
-		gbc_lab_phone.gridy = 0;
-		label_area_pan.add(lab_phone, gbc_lab_phone);
+		JLabel lab_aut = new JLabel("저자");
+		lab_aut.setFont(new Font("굴림", Font.BOLD, 20));
+		GridBagConstraints gbc_lab_aut = new GridBagConstraints();
+		gbc_lab_aut.weightx = 1.0;
+		gbc_lab_aut.gridheight = 2;
+		gbc_lab_aut.fill = GridBagConstraints.HORIZONTAL;
+		gbc_lab_aut.insets = new Insets(0, 0, 0, 5);
+		gbc_lab_aut.gridx = 2;
+		gbc_lab_aut.gridy = 0;
+		label_area_pan.add(lab_aut, gbc_lab_aut);
 		
 		JLabel lab_stat = new JLabel("상태");
 		lab_stat.setFont(new Font("굴림", Font.BOLD, 20));
@@ -139,6 +157,7 @@ public class user_ui extends JPanel {
 		gbc_lab_del.gridx = 6;
 		gbc_lab_del.gridy = 0;
 		label_area_pan.add(lab_del, gbc_lab_del);
+		
 		setVisible(true);
 	}
 

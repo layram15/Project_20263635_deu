@@ -13,6 +13,9 @@ import javax.swing.border.EmptyBorder;
 import logic.bookManager;
 import logic.rentManager;
 import logic.userManager;
+import ui.book.book_ui;
+import ui.rent.rent_ui;
+import ui.user.user_ui;
 
 import java.awt.CardLayout;
 import java.awt.Font;
@@ -104,9 +107,5 @@ public class home_ui extends JFrame {
 		// TODO Auto-generated constructor stub
 	}
 	
-	public void setUi(book_ui p_bui)
-	{
-		bui = p_bui;
-	}
 	
 }
