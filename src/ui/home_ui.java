@@ -13,8 +13,10 @@ import javax.swing.border.EmptyBorder;
 import logic.bookManager;
 import logic.rentManager;
 import logic.userManager;
+import ui.add.add_ui;
 import ui.book.book_ui;
 import ui.rent.rent_ui;
+import ui.rentReturn.book_return_ui;
 import ui.user.user_ui;
 
 import java.awt.CardLayout;
@@ -25,6 +27,8 @@ public class home_ui extends JFrame {
 	private book_ui bui;
 	private user_ui uui;
 	private rent_ui rui;
+	private add_ui aui;
+	private book_return_ui brui;
 	
 	public home_ui(bookManager p_bm, userManager p_um, rentManager p_rm) {
 		setResizable(false);
@@ -37,6 +41,9 @@ public class home_ui extends JFrame {
 	    bui = new book_ui(p_bm);
 	    uui = new user_ui(p_um);
 	    rui = new rent_ui(p_rm);
+	    aui = new add_ui(p_bm, p_um);
+	    brui = new book_return_ui(p_rm);
+	    
 	    CardLayout card = new CardLayout();
 
 		JPanel cardPane = new JPanel();
@@ -45,6 +52,8 @@ public class home_ui extends JFrame {
 		cardPane.add(bui, "BOOK");
 		cardPane.add(uui, "USER");
 		cardPane.add(rui, "RENT");
+		cardPane.add(aui,"ADD");
+		cardPane.add(brui, "RETURN");
 		
 		JPanel sideBarPane = new JPanel();
 		sideBarPane.setForeground(new Color(255, 255, 255));
@@ -96,11 +105,27 @@ public class home_ui extends JFrame {
 		JButton intoAdd = new JButton("등록");
 		intoAdd.setBackground(new Color(255, 255, 255));
 		intoAdd.setFont(new Font("굴림", Font.BOLD, 23));
+		intoAdd.addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				// TODO Auto-generated method stub
+				card.show(cardPane, "ADD");
+			}
+		});
 		sideBarPane.add(intoAdd);
 		
 		JButton intoReturn = new JButton("반납");
 		intoReturn.setBackground(new Color(255, 255, 255));
 		intoReturn.setFont(new Font("굴림", Font.BOLD, 23));
+		intoReturn.addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				// TODO Auto-generated method stub
+				card.show(cardPane, "RETURN");
+			}
+		});
 		sideBarPane.add(intoReturn);
 		
 		setVisible(true);
