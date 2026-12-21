@@ -7,6 +7,7 @@ import java.awt.BorderLayout;
 import javax.swing.border.EmptyBorder;
 
 import pub_ui.search_pane;
+import ui.book.model.basic_book_model_ui;
 
 import java.awt.Color;
 import java.awt.GridLayout;
@@ -26,6 +27,10 @@ import java.awt.event.ActionListener;
 
 import javax.swing.JScrollPane;
 import javax.swing.border.LineBorder;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.ScrollPaneConstants;
+import javax.swing.SwingConstants;
 
 public class book_ui extends JPanel {
 	
@@ -42,9 +47,23 @@ public class book_ui extends JPanel {
 		view_pane.setBorder(new LineBorder(new Color(0, 0, 0)));
 		view_pane.setBackground(new Color(255, 255, 255));
 		add(view_pane, BorderLayout.CENTER);
+		view_pane.setLayout(new BorderLayout(0, 0));
 		
-		JScrollPane scrollPane = new JScrollPane();
-		view_pane.add(scrollPane);
+		JPanel list_pan = new JPanel();
+		list_pan.setBackground(new Color(255, 255, 255));
+		list_pan.setLayout(new BoxLayout(list_pan, BoxLayout.Y_AXIS));
+		
+		JScrollPane scrollPane = new JScrollPane(list_pan);
+		scrollPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+		view_pane.add(scrollPane, BorderLayout.CENTER);
+		
+		/*
+		basic_book_model_ui book = new basic_book_model_ui(null);
+		list_pan.add(book);
+		list_pan.add(Box.createVerticalStrut(8));
+		basic_book_model_ui book1 = new basic_book_model_ui(null);
+		list_pan.add(book1);
+		*/
 		
 		JPanel north_pane = new JPanel();
 		north_pane.setPreferredSize(new Dimension(950, 200));
@@ -57,10 +76,10 @@ public class book_ui extends JPanel {
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				// TODO Auto-generated method stub
+				
 				String category = search.getSelectedCategory();
 				String word = search.getKeyword();
-				//
+				
 				search.clearTextField();
 			}
 		});
@@ -83,6 +102,7 @@ public class book_ui extends JPanel {
 		label_area_pan.setLayout(gbl_label_area_pan);
 		
 		JLabel lab_isbn = new JLabel("ISBN");
+		lab_isbn.setHorizontalAlignment(SwingConstants.CENTER);
 		lab_isbn.setFont(new Font("굴림", Font.BOLD, 20));
 		GridBagConstraints gbc_lab_isbn = new GridBagConstraints();
 		gbc_lab_isbn.weightx = 1.0;
@@ -94,6 +114,7 @@ public class book_ui extends JPanel {
 		label_area_pan.add(lab_isbn, gbc_lab_isbn);
 		
 		JLabel lab_tit = new JLabel("제목");
+		lab_tit.setHorizontalAlignment(SwingConstants.CENTER);
 		lab_tit.setFont(new Font("굴림", Font.BOLD, 20));
 		GridBagConstraints gbc_lab_tit = new GridBagConstraints();
 		gbc_lab_tit.weightx = 1.0;
@@ -105,6 +126,7 @@ public class book_ui extends JPanel {
 		label_area_pan.add(lab_tit, gbc_lab_tit);
 		
 		JLabel lab_aut = new JLabel("저자");
+		lab_aut.setHorizontalAlignment(SwingConstants.CENTER);
 		lab_aut.setFont(new Font("굴림", Font.BOLD, 20));
 		GridBagConstraints gbc_lab_aut = new GridBagConstraints();
 		gbc_lab_aut.weightx = 1.0;
@@ -116,6 +138,7 @@ public class book_ui extends JPanel {
 		label_area_pan.add(lab_aut, gbc_lab_aut);
 		
 		JLabel lab_stat = new JLabel("상태");
+		lab_stat.setHorizontalAlignment(SwingConstants.CENTER);
 		lab_stat.setFont(new Font("굴림", Font.BOLD, 20));
 		GridBagConstraints gbc_lab_stat = new GridBagConstraints();
 		gbc_lab_stat.weightx = 1.0;
@@ -127,6 +150,7 @@ public class book_ui extends JPanel {
 		label_area_pan.add(lab_stat, gbc_lab_stat);
 		
 		JLabel lab_info = new JLabel("상세");
+		lab_info.setHorizontalAlignment(SwingConstants.CENTER);
 		lab_info.setFont(new Font("굴림", Font.BOLD, 20));
 		GridBagConstraints gbc_lab_info = new GridBagConstraints();
 		gbc_lab_info.weightx = 1.0;
@@ -138,6 +162,7 @@ public class book_ui extends JPanel {
 		label_area_pan.add(lab_info, gbc_lab_info);
 		
 		JLabel lab_updt = new JLabel("수정");
+		lab_updt.setHorizontalAlignment(SwingConstants.CENTER);
 		lab_updt.setFont(new Font("굴림", Font.BOLD, 20));
 		GridBagConstraints gbc_lab_updt = new GridBagConstraints();
 		gbc_lab_updt.weightx = 1.0;
@@ -149,6 +174,7 @@ public class book_ui extends JPanel {
 		label_area_pan.add(lab_updt, gbc_lab_updt);
 		
 		JLabel lab_del = new JLabel("삭제");
+		lab_del.setHorizontalAlignment(SwingConstants.CENTER);
 		lab_del.setFont(new Font("굴림", Font.BOLD, 20));
 		GridBagConstraints gbc_lab_del = new GridBagConstraints();
 		gbc_lab_del.fill = GridBagConstraints.HORIZONTAL;

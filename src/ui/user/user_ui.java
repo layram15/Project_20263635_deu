@@ -17,13 +17,14 @@ import javax.swing.border.EmptyBorder;
 import logic.userManager;
 import pub_ui.search_pane;
 import javax.swing.border.LineBorder;
+import javax.swing.SwingConstants;
 
 public class user_ui extends JPanel {
 	
 	private userManager um;
 	
 	public user_ui(userManager p_um) {
-		// TODO Auto-generated constructor stub
+		
 		um = p_um;
 		
 		setBorder(new EmptyBorder(30, 50, 70, 50));
@@ -65,6 +66,7 @@ public class user_ui extends JPanel {
 		label_area_pan.setLayout(gbl_label_area_pan);
 		
 		JLabel lab_id = new JLabel("회원번호");
+		lab_id.setHorizontalAlignment(SwingConstants.CENTER);
 		lab_id.setFont(new Font("굴림", Font.BOLD, 20));
 		GridBagConstraints gbc_lab_id = new GridBagConstraints();
 		gbc_lab_id.weightx = 1.0;
@@ -76,6 +78,7 @@ public class user_ui extends JPanel {
 		label_area_pan.add(lab_id, gbc_lab_id);
 		
 		JLabel lab_name = new JLabel("이름");
+		lab_name.setHorizontalAlignment(SwingConstants.CENTER);
 		lab_name.setFont(new Font("굴림", Font.BOLD, 20));
 		GridBagConstraints gbc_lab_name = new GridBagConstraints();
 		gbc_lab_name.weightx = 1.0;
@@ -87,6 +90,7 @@ public class user_ui extends JPanel {
 		label_area_pan.add(lab_name, gbc_lab_name);
 		
 		JLabel lab_phone = new JLabel("전화번호");
+		lab_phone.setHorizontalAlignment(SwingConstants.CENTER);
 		lab_phone.setFont(new Font("굴림", Font.BOLD, 20));
 		GridBagConstraints gbc_lab_phone = new GridBagConstraints();
 		gbc_lab_phone.weightx = 1.0;
@@ -98,6 +102,7 @@ public class user_ui extends JPanel {
 		label_area_pan.add(lab_phone, gbc_lab_phone);
 		
 		JLabel lab_stat = new JLabel("상태");
+		lab_stat.setHorizontalAlignment(SwingConstants.CENTER);
 		lab_stat.setFont(new Font("굴림", Font.BOLD, 20));
 		GridBagConstraints gbc_lab_stat = new GridBagConstraints();
 		gbc_lab_stat.weightx = 1.0;
@@ -109,6 +114,7 @@ public class user_ui extends JPanel {
 		label_area_pan.add(lab_stat, gbc_lab_stat);
 		
 		JLabel lab_info = new JLabel("상세");
+		lab_info.setHorizontalAlignment(SwingConstants.CENTER);
 		lab_info.setFont(new Font("굴림", Font.BOLD, 20));
 		GridBagConstraints gbc_lab_info = new GridBagConstraints();
 		gbc_lab_info.weightx = 1.0;
@@ -120,6 +126,7 @@ public class user_ui extends JPanel {
 		label_area_pan.add(lab_info, gbc_lab_info);
 		
 		JLabel lab_updt = new JLabel("수정");
+		lab_updt.setHorizontalAlignment(SwingConstants.CENTER);
 		lab_updt.setFont(new Font("굴림", Font.BOLD, 20));
 		GridBagConstraints gbc_lab_updt = new GridBagConstraints();
 		gbc_lab_updt.weightx = 1.0;
@@ -131,6 +138,7 @@ public class user_ui extends JPanel {
 		label_area_pan.add(lab_updt, gbc_lab_updt);
 		
 		JLabel lab_del = new JLabel("삭제");
+		lab_del.setHorizontalAlignment(SwingConstants.CENTER);
 		lab_del.setFont(new Font("굴림", Font.BOLD, 20));
 		GridBagConstraints gbc_lab_del = new GridBagConstraints();
 		gbc_lab_del.fill = GridBagConstraints.HORIZONTAL;

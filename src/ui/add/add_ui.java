@@ -23,6 +23,9 @@ public class add_ui extends JPanel{
 	private bookManager bm;
 	private userManager um; 
 	
+	private addBook_ui addbook;
+	private addUser_ui adduser;
+	
 	public add_ui(bookManager p_bm, userManager p_um) {
 		
 		bm = p_bm;
@@ -72,13 +75,18 @@ public class add_ui extends JPanel{
 		JLabel L_main_lab = new JLabel("도서 등록하기 ->");
 		L_main_lab.setFont(new Font("굴림", Font.BOLD, 25));
 		L_main_lab.setHorizontalAlignment(SwingConstants.CENTER);
-		L_main_lab.addMouseListener(new MouseAdapter() {//라벨 클릭 이벤트
+		L_main_lab.addMouseListener(new MouseAdapter() {
 			
 			
 			@Override
 			public void mouseClicked(MouseEvent e) {
-				// TODO Auto-generated method stub
+			
+				if(addbook == null || !addbook.isDisplayable())
+				{
+					addbook = new addBook_ui(bm);
+				}
 				
+				addbook.toFront();
 			}
 		});
 		L_mid_pan.add(L_main_lab, BorderLayout.CENTER);
@@ -119,13 +127,17 @@ public class add_ui extends JPanel{
 		JLabel R_main_lab = new JLabel("회원 등록하기 ->");
 		R_main_lab.setFont(new Font("굴림", Font.BOLD, 25));
 		R_main_lab.setHorizontalAlignment(SwingConstants.CENTER);
-		R_main_lab.addMouseListener(new MouseAdapter() {//라벨 클릭 이벤트
+		R_main_lab.addMouseListener(new MouseAdapter() {
 			
 			
 			@Override
 			public void mouseClicked(MouseEvent e) {
-				// TODO Auto-generated method stub
 				
+				if(adduser == null || !adduser.isDisplayable())
+				{
+					adduser = new addUser_ui(um);
+				}
+				adduser.toFront();
 			}
 		});
 		R_mid_pan.add(R_main_lab, BorderLayout.CENTER);
@@ -146,7 +158,7 @@ public class add_ui extends JPanel{
 		top_title_lab.setFont(new Font("굴림", Font.BOLD, 30));
 		top_title_lab.setHorizontalAlignment(SwingConstants.CENTER);
 		top_notice_pan.add(top_title_lab, BorderLayout.CENTER);
-		// TODO Auto-generated constructor stub
+		
 	}
 
 }

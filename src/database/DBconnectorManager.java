@@ -50,23 +50,23 @@ public class DBconnectorManager {
 	 * 0:classNotFound
 	 * @return
 	 */
-	public int connectJDBC() //throws SQLException, ClassNotFoundException//연결시도. 에러발생시 호출쪽으로 넘김
+	public int connectJDBC() 
 	{
 		try {
 			Class.forName("com.mysql.cj.jdbc.Driver");
 			
 			conn = DriverManager.getConnection("jdbc:mysql://" + DBinfo.elementAt(0) + ":" + DBinfo.elementAt(1) + 
-					"/" + DBinfo.elementAt(2), DBinfo.elementAt(2), DBinfo.elementAt(3));//순서대로 서버주소, 포트, DB랑 유저이름, 비밀번호
+					"/" + DBinfo.elementAt(2), DBinfo.elementAt(2), DBinfo.elementAt(3));
 			
 			st = conn.createStatement();
 			return 1;
 		}
-		catch (SQLException e) {//sql에러는 -1
-			// TODO: handle exception
+		catch (SQLException e) {
+			
 			return -1;
 		}
-		catch (ClassNotFoundException e) {//클래스 못찾으면 0
-			// TODO: handle exception
+		catch (ClassNotFoundException e) {
+			
 			return 0;
 		}
 	}
@@ -79,7 +79,6 @@ public class DBconnectorManager {
 	        rs = st.executeQuery(SQL);
 	    } 
 	    catch (SQLException e) {
-	        //JOptionPane.showMessageDialog(null, "입력하신 데이터를 다시한번 확인해주세요", "문법 오류", JOptionPane.ERROR_MESSAGE);
 	        return null;
 	    }
 
@@ -95,16 +94,15 @@ public class DBconnectorManager {
 	 * @param data
 	 * @return
 	 */
-	public int insertDATA(String SQL,Object... data)//...은 여럿의 매개변수를 가질수있다
+	public int insertDATA(String SQL,Object... data)
 	{
 		int result = 0;
 	    try {
 	    	
-	        PreparedStatement psmt = conn.prepareStatement(SQL);//값 나중에 정하는거
+	        PreparedStatement psmt = conn.prepareStatement(SQL);
 
 	        for (int i = 0; i < data.length; i++) {
-	            psmt.setObject(i + 1, data[i]);//?값을 순서대로 채움
-	            //psmt의 인덱스는 1부터
+	            psmt.setObject(i + 1, data[i]);
 	        }
 
 	        result = psmt.executeUpdate();
@@ -112,7 +110,7 @@ public class DBconnectorManager {
 	        System.out.println(SQL);
 	    }
 	    catch (SQLException e) {
-	    	return -1;//변경 없음은 0 리턴, 이상있음은 -1 리턴
+	    	return -1;
 	    }
 
 	    return result;
@@ -143,7 +141,7 @@ public class DBconnectorManager {
 	    }
 	    catch (SQLException e) {
 	        return -1;
-	        //JOptionPane.showMessageDialog(null, "입력하신 데이터를 다시한번 확인해주세요", "문법 오류", JOptionPane.ERROR_MESSAGE);
+	        
 	    }
 
 	    return result;
@@ -169,7 +167,7 @@ public class DBconnectorManager {
 			psmt.close();
 		}
 	    catch (SQLException e) {
-	        //e.printStackTrace();
+	       
 	    	return -1;
 	    }
 		return result;

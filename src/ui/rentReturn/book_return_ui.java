@@ -144,8 +144,7 @@ public class book_return_ui extends JPanel {
 		empty_pan.setBorder(new EmptyBorder(0, 100, 0, 100));
 		base_pan.add(empty_pan, BorderLayout.EAST);
 		
-		
-		// TODO Auto-generated constructor stub
+
 	}
 
 }

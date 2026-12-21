@@ -70,7 +70,7 @@ public class home_ui extends JFrame {
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				// TODO Auto-generated method stub
+				
 				card.show(cardPane, "BOOK");
 			}
 		});
@@ -83,7 +83,7 @@ public class home_ui extends JFrame {
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				// TODO Auto-generated method stub
+
 				card.show(cardPane, "USER");
 			}
 		});
@@ -96,7 +96,7 @@ public class home_ui extends JFrame {
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				// TODO Auto-generated method stub
+				
 				card.show(cardPane, "RENT");
 			}
 		});
@@ -109,7 +109,7 @@ public class home_ui extends JFrame {
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				// TODO Auto-generated method stub
+				
 				card.show(cardPane, "ADD");
 			}
 		});
@@ -122,15 +122,17 @@ public class home_ui extends JFrame {
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				// TODO Auto-generated method stub
+				
 				card.show(cardPane, "RETURN");
 			}
 		});
 		sideBarPane.add(intoReturn);
 		
 		setVisible(true);
-		// TODO Auto-generated constructor stub
+		
 	}
+	
+
 	
 	
 }

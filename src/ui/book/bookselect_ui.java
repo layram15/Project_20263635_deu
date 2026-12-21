@@ -11,6 +11,7 @@ import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+import javax.swing.BoxLayout;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -20,6 +21,7 @@ import javax.swing.border.LineBorder;
 
 import logic.bookManager;
 import pub_ui.search_pane;
+import javax.swing.ScrollPaneConstants;
 
 public class bookselect_ui extends JFrame {
 	
@@ -28,8 +30,8 @@ public class bookselect_ui extends JFrame {
 	public bookselect_ui(bookManager p_bm) {
 		
 		bm = p_bm;
-		//setBorder(new EmptyBorder(30, 50, 70, 50));
-
+		
+		setTitle("도서 선택");
 		setResizable(false);
 		setSize(new Dimension(1050, 770));
 		getContentPane().setLayout(new BorderLayout(0, 0));
@@ -44,8 +46,14 @@ public class bookselect_ui extends JFrame {
 		view_pane.setBorder(new LineBorder(new Color(0, 0, 0)));
 		view_pane.setBackground(new Color(255, 255, 255));
 		base_pan.add(view_pane, BorderLayout.CENTER);
+		view_pane.setLayout(new BorderLayout(0, 0));
 		
-		JScrollPane scrollPane = new JScrollPane();
+		JPanel list_pan = new JPanel();
+		list_pan.setBackground(new Color(255, 255, 255));
+		list_pan.setLayout(new BoxLayout(list_pan, BoxLayout.Y_AXIS));
+		
+		JScrollPane scrollPane = new JScrollPane(list_pan);
+		scrollPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
 		view_pane.add(scrollPane);
 		
 		JPanel north_pane = new JPanel();
@@ -59,10 +67,9 @@ public class bookselect_ui extends JFrame {
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				// TODO Auto-generated method stub
 				String category = search.getSelectedCategory();
 				String word = search.getKeyword();
-				//
+				
 				search.clearTextField();
 			}
 		});
@@ -151,6 +158,6 @@ public class bookselect_ui extends JFrame {
 		label_area_pan.add(lab_select, gbc_lab_select);
 		
 		setVisible(true);
-		// TODO Auto-generated constructor stub
+		
 	}
 }

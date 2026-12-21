@@ -177,13 +177,13 @@ public class rent_ui extends JPanel{
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				// TODO Auto-generated method stub
-				if(bs == null || !bs.isDisplayable())//isDisplayable은 창이 유효한지 검사
+				
+				if(bs == null || !bs.isDisplayable())
 				{
 					bs = new bookselect_ui(rm.getBM());
 				}
 				
-				bs.toFront();//창을 정면으로
+				bs.toFront();
 			}
 		});
 		L_btn_pan.add(search_book_btn);
@@ -315,6 +315,6 @@ public class rent_ui extends JPanel{
 		do_rent_btn.setFont(new Font("굴림", Font.BOLD, 20));
 		do_rent_btn.setPreferredSize(new Dimension(350, 60));
 		R_btn_pan.add(do_rent_btn);
-		// TODO Auto-generated constructor stub
+		
 	}
 }

@@ -12,7 +12,6 @@ public class bookManager {
 	private DBconnectorManager dm;
 	
 	public bookManager(DBconnectorManager p_dm) {
-		// TODO Auto-generated constructor stub
 		books = new ArrayList<book>();
 		dm = p_dm;
 	}
