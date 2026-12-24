@@ -17,7 +17,7 @@ public class DBconnectorManager {
 	
 	private Connection conn;
 	private Statement st;
-	private Vector<String> DBinfo = new Vector<String>();//파일 내용 저장
+	private Vector<String> DBinfo = new Vector<String>();
 	
 	public DBconnectorManager(String file_name)
 	{
@@ -62,11 +62,11 @@ public class DBconnectorManager {
 			return 1;
 		}
 		catch (SQLException e) {
-			
+			e.printStackTrace();
 			return -1;
 		}
 		catch (ClassNotFoundException e) {
-			
+			e.printStackTrace();
 			return 0;
 		}
 	}
@@ -100,16 +100,17 @@ public class DBconnectorManager {
 	    try {
 	    	
 	        PreparedStatement psmt = conn.prepareStatement(SQL);
-
+	        System.out.println(SQL);
 	        for (int i = 0; i < data.length; i++) {
 	            psmt.setObject(i + 1, data[i]);
 	        }
 
 	        result = psmt.executeUpdate();
 	        psmt.close();
-	        System.out.println(SQL);
+	        
 	    }
 	    catch (SQLException e) {
+	    	e.printStackTrace();
 	    	return -1;
 	    }
 
@@ -123,7 +124,7 @@ public class DBconnectorManager {
 	 * @param data
 	 * @return
 	 */
-	public int updateDATA(String SQL, Object... data)//업데이트 psmt 버전
+	public int updateDATA(String SQL, Object... data)
 	{
 		int result = 0;
 	    try {
@@ -140,6 +141,7 @@ public class DBconnectorManager {
 	        System.out.println(SQL);
 	    }
 	    catch (SQLException e) {
+	    	e.printStackTrace();
 	        return -1;
 	        
 	    }
@@ -154,23 +156,32 @@ public class DBconnectorManager {
 	 * @param id
 	 * @return
 	 */
-	public int deleteRow(String SQL, String id)
+	public int deleteRow(String SQL, Object... data)
 	{
-		int result = 0;
-		try
-		{
-			PreparedStatement psmt = conn.prepareStatement(SQL);
-			
-			psmt.setString(1, id);
-			
-			result = psmt.executeUpdate();
-			psmt.close();
-		}
-	    catch (SQLException e) {
-	       
-	    	return -1;
+		return updateDATA(SQL, data);
+	}
+	
+	public ResultSet selectDATA(String SQL, Object... data)
+	{
+	    try
+	    {
+	        PreparedStatement psmt = conn.prepareStatement(SQL);
+
+	        for(int i = 0; i < data.length; i++)
+	        {
+	            psmt.setObject(i + 1, data[i]);
+	            System.out.println("DB 전달값: [" + data[i] + "]");
+	        }
+
+	        ResultSet rs = psmt.executeQuery();
+
+	        return rs;
 	    }
-		return result;
+	    catch(SQLException e)
+	    {
+	        e.printStackTrace();
+	        return null;
+	    }
 	}
 	
 }

@@ -7,16 +7,25 @@ import java.awt.Font;
 
 import javax.swing.JButton;
 import javax.swing.JComboBox;
+import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import logic.userManager;
 import java.awt.GridLayout;
 import java.awt.SystemColor;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
 
 public class addUser_ui extends JFrame {
 
@@ -53,6 +62,14 @@ public class addUser_ui extends JFrame {
 		add_btn.setBackground(new Color(192, 192, 192));
 		add_btn.setFont(new Font("굴림", Font.BOLD, 25));
 		add_btn.setPreferredSize(new Dimension(680, 60));
+		add_btn.addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				
+				addUser();
+			}
+		});
 		under_pan.add(add_btn, BorderLayout.NORTH);
 		
 		JPanel mid_pan = new JPanel();
@@ -73,6 +90,8 @@ public class addUser_ui extends JFrame {
 		id_pan.add(id_lab, BorderLayout.WEST);
 
 		id_txf = new JTextField();
+		id_txf.setText("자동으로 부여됩니다");
+		id_txf.setEditable(false);
 		id_txf.setBackground(new Color(255, 255, 255));
 		id_pan.add(id_txf, BorderLayout.CENTER);
 		id_txf.setColumns(10);
@@ -178,7 +197,135 @@ public class addUser_ui extends JFrame {
 		JButton srch_img_btn = new JButton("찾기");
 		srch_img_btn.setBackground(new Color(192, 192, 192));
 		srch_img_btn.setFont(new Font("굴림", Font.PLAIN, 18));
+		srch_img_btn.addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				
+				searchImage();
+			}
+		});
 		img_pan.add(srch_img_btn, BorderLayout.EAST);
 		setVisible(true);
+	}
+	
+	private boolean checkValidity()
+	{
+	    String name = name_txf.getText().trim();
+	    String birth = birth_txf.getText().trim();
+	    String phone = phone_txf.getText().trim();
+	    String email = email_txf.getText().trim();
+
+	    if(name.isBlank() || !name.matches("[가-힣a-zA-Z]+"))
+	    {
+	        JOptionPane.showMessageDialog(this, "올바른 이름을 입력해주세요.");
+	        name_txf.requestFocus();
+	        return false;
+	    }
+	    
+	    if(birth.isBlank())
+	    {
+	        JOptionPane.showMessageDialog(this, "생년월일을 입력해주세요.");
+	        birth_txf.requestFocus();
+	        return false;
+	    }
+
+	    try
+	    {
+	    	LocalDate birthDate = LocalDate.parse(birth, DateTimeFormatter.ofPattern("uuuu-MM-dd")
+	                .withResolverStyle(ResolverStyle.STRICT));
+	        
+	        if(birthDate.isAfter(LocalDate.now()))
+	        {
+	            JOptionPane.showMessageDialog(this, "미래 날짜는 생년월일로 입력할 수 없습니다.");
+	            birth_txf.requestFocus();
+	            return false;
+	        }
+	    }
+	    catch(DateTimeParseException e)
+	    {
+	        JOptionPane.showMessageDialog(this, "생년월일을 yyyy-MM-dd 형식으로 입력해주세요.");
+	        birth_txf.requestFocus();
+	        return false;
+	    }
+
+	    if(phone.isBlank() || !phone.matches("01[0-9]-\\d{3,4}-\\d{4}"))
+	    {
+	        JOptionPane.showMessageDialog(this, "올바른 전화번호(ex. 010-1234-1234)를 입력해주세요.");
+	        phone_txf.requestFocus();
+	        return false;
+	    }
+	    
+	    if(email.isBlank())
+	    {
+	        JOptionPane.showMessageDialog(this, "이메일을 입력해주세요.");
+	        email_txf.requestFocus();
+	        return false;
+	    }
+
+	    if(!email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"))
+	    {
+	        JOptionPane.showMessageDialog(this, "올바른 이메일을 입력해주세요.");
+	        email_txf.requestFocus();
+	        return false;
+	    }
+
+	    return true;
+	}
+	
+	private Object[] getData()
+	{
+	    Object[] datas = new Object[6];
+
+	    datas[0] = name_txf.getText().trim();
+	    datas[1] = birth_txf.getText().trim();
+	    datas[2] = (String) sex_combo.getSelectedItem();
+	    datas[3] = phone_txf.getText().trim();
+	    datas[4] = email_txf.getText().trim();
+	    datas[5] = image_txf.getText().trim();
+
+	    return datas;
+	}
+	
+	private void searchImage()
+	{
+		JFileChooser imgChooser = new JFileChooser();
+		FileNameExtensionFilter file_filter = new FileNameExtensionFilter("All Images", "jpg", "jpeg",
+				"png", "gif");
+		imgChooser.setFileFilter(file_filter);
+		
+		int ret = imgChooser.showOpenDialog(null);
+		
+	    if(ret == JFileChooser.APPROVE_OPTION)
+	    {
+	        String filePath = imgChooser.getSelectedFile().getAbsolutePath();
+	        image_txf.setText(filePath);
+	    }
+	}
+	
+	private void addUser()
+	{
+		if(!checkValidity())
+		{
+			return;
+		}
+		
+		if(um.existUser(0, phone_txf.getText().trim() , email_txf.getText().trim() ))
+		{
+		    JOptionPane.showMessageDialog(null, "이미 가입된 전화번호(이메일) 입니다");
+			return;
+		}
+		
+		Object[] datas = getData();
+		
+		if(um.addUser(datas))
+		{
+		    JOptionPane.showMessageDialog(null, "회원 등록 성공");
+		    dispose();
+		}
+		else
+		{
+		    JOptionPane.showMessageDialog(null, "회원 등록 실패");
+		}
 	}
 }

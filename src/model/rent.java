@@ -6,22 +6,28 @@ import java.util.List;
 
 public class rent {
 	
-	private int rent_id;//렌트번호
-	private int rent_uid;//렌트 회원 식별자
-	private List<String> isbn_list;//렌트 도서 식별자 모음
+	private int rent_id;
+	private int rent_uid;
+	private String rent_isbn;
 	
-	private LocalDate rent_date;//렌트일
-	private LocalDate due_date;//반납일
-	private boolean is_return = false;//반납여부
-	private LocalDate rent_return_date;//반납된 날짜
+	private LocalDate rent_date;
+	private LocalDate due_date;
+	private boolean is_return;
+	private LocalDate rent_return_date;
 	
-	public rent(int p_rent_id, int p_uid, String p_isbn, LocalDate p_rentDate) {
-		// TODO Auto-generated constructor stub
-		isbn_list = new ArrayList<String>();
-		rent_id = p_rent_id;
-		rent_uid = p_uid;
-		isbn_list.add(p_isbn);
-		
+	public rent(int p_rent_id, int p_uid, String p_isbn,
+            LocalDate p_rentDate, LocalDate p_dueDate,
+            boolean p_is_return, LocalDate p_returnDate)
+	{
+	
+	    rent_id = p_rent_id;
+	    rent_uid = p_uid;
+	    rent_isbn = p_isbn;
+	
+	    rent_date = p_rentDate;
+	    due_date = p_dueDate;
+	    is_return = p_is_return;
+	    rent_return_date = p_returnDate;
 	}
 	
 
@@ -33,13 +39,9 @@ public class rent {
 		return rent_uid;
 	}
 
-	public List<String> getIsbn_list() {
-		return isbn_list;
-	}
-	
-	public int getRentCount()
+	public String getRentIsbn()
 	{
-		return isbn_list.size();
+		return rent_isbn;
 	}
 
 	public LocalDate getRent_date() {
@@ -50,17 +52,32 @@ public class rent {
 		return due_date;
 	}
 
-	public boolean isIs_return() {
+	public boolean is_return() {
 		return is_return;
+	}
+	
+	public void setReturn(boolean b)
+	{
+		is_return = b;
 	}
 
 	public LocalDate getRent_return_date() {
 		return rent_return_date;
 	}
 	
-	public boolean isOverDue()//연체인가?
+	public void setRent_return_date(LocalDate date)
 	{
-		return false;//이후에 연체 연산식 적용
+		rent_return_date = date;
+	}
+	
+	public boolean isOverDue()
+	{
+	    if(is_return)
+	    {
+	        return false;
+	    }
+
+	    return LocalDate.now().isAfter(due_date);
 	}
 	
 }

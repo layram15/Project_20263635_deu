@@ -4,6 +4,7 @@ import java.awt.Dimension;
 
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 
 import logic.bookManager;
 import javax.swing.JPanel;
@@ -12,12 +13,17 @@ import javax.swing.SwingConstants;
 
 import java.awt.BorderLayout;
 import javax.swing.JButton;
+import javax.swing.JFileChooser;
 import javax.swing.border.EmptyBorder;
 import java.awt.Font;
 import java.awt.Color;
 import java.awt.GridLayout;
 import java.awt.SystemColor;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
 import javax.swing.border.LineBorder;
+import javax.swing.filechooser.FileNameExtensionFilter;
 import javax.swing.JTextArea;
 import javax.swing.border.CompoundBorder;
 
@@ -32,6 +38,7 @@ public class addBook_ui extends JFrame {
 	private JTextField prc_txf;
 	private JTextField link_txf;
 	private JTextField image_txf;
+	private JTextArea desc_txa;
 	
 	public addBook_ui(bookManager p_bm) {
 		
@@ -56,6 +63,14 @@ public class addBook_ui extends JFrame {
 		add_btn.setBackground(new Color(192, 192, 192));
 		add_btn.setFont(new Font("굴림", Font.BOLD, 25));
 		add_btn.setPreferredSize(new Dimension(980, 60));
+		add_btn.addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				
+				addBook();
+			}
+		});
 		under_pan.add(add_btn, BorderLayout.NORTH);
 		
 		JPanel mid_pan = new JPanel();
@@ -183,6 +198,14 @@ public class addBook_ui extends JFrame {
 		JButton srch_img_btn = new JButton("찾기");
 		srch_img_btn.setBackground(new Color(192, 192, 192));
 		srch_img_btn.setFont(new Font("굴림", Font.PLAIN, 18));
+		srch_img_btn.addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				
+				searchImage();
+			}
+		});
 		img_pan.add(srch_img_btn, BorderLayout.EAST);
 		
 		JPanel R_pan = new JPanel();
@@ -195,7 +218,7 @@ public class addBook_ui extends JFrame {
 		R_pan.add(txa_pan, BorderLayout.CENTER);
 		txa_pan.setLayout(new BorderLayout(0, 0));
 		
-		JTextArea desc_txa = new JTextArea();
+		desc_txa = new JTextArea();
 		txa_pan.add(desc_txa, BorderLayout.CENTER);
 		
 		JLabel desc_lab = new JLabel("도서 설명");
@@ -203,6 +226,117 @@ public class addBook_ui extends JFrame {
 		R_pan.add(desc_lab, BorderLayout.NORTH);
 		
 		setVisible(true);
+	}
+	
+	private boolean checkValidity()
+	{
+	    if(isbn_txf.getText().trim().isEmpty())
+	    {
+	        JOptionPane.showMessageDialog(this, "ISBN을 입력해주세요.");
+	        isbn_txf.requestFocus();
+	        return false;
+	    }
+
+	    if(title_txf.getText().trim().isEmpty())
+	    {
+	        JOptionPane.showMessageDialog(this, "도서 제목을 입력해주세요.");
+	        title_txf.requestFocus();
+	        return false;
+	    }
+
+	    if(aut_txf.getText().trim().isEmpty())
+	    {
+	        JOptionPane.showMessageDialog(this, "저자를 입력해주세요.");
+	        aut_txf.requestFocus();
+	        return false;
+	    }
+
+	    if(pub_txf.getText().trim().isEmpty())
+	    {
+	        JOptionPane.showMessageDialog(this, "출판사를 입력해주세요.");
+	        pub_txf.requestFocus();
+	        return false;
+	    }
+	    
+	    try
+	    {
+	        int price = Integer.parseInt(prc_txf.getText().trim());
+
+	        if(price < 0)
+	        {
+	            JOptionPane.showMessageDialog(this, "가격은 0 이상이어야 합니다.");
+	            prc_txf.requestFocus();
+	            return false;
+	        }
+	    }
+	    catch(NumberFormatException e)
+	    {
+	        JOptionPane.showMessageDialog(this, "가격은 정수로 입력해주세요.");
+	        prc_txf.requestFocus();
+	        return false;
+	    }
+	    
+	    return true;
+
+	}
+	
+	private Object[] getData()
+	{
+
+		Object[] datas = new Object[8];
+		
+		datas[0] = (String) isbn_txf.getText().trim();
+		datas[1] = (String) title_txf.getText().trim();
+		datas[2] = (String) aut_txf.getText().trim();
+		datas[3] = (String) pub_txf.getText().trim();
+		datas[4] = Integer.parseInt(prc_txf.getText().trim());
+		datas[5] = (String) link_txf.getText().trim();
+		datas[6] = (String) image_txf.getText().trim();
+		datas[7] = (String) desc_txa.getText().trim();
+		
+		return datas;
+	}
+	
+	private void searchImage()
+	{
+		JFileChooser imgChooser = new JFileChooser();
+		FileNameExtensionFilter file_filter = new FileNameExtensionFilter("All Images", "jpg", "jpeg",
+				"png", "gif");
+		imgChooser.setFileFilter(file_filter);
+		
+		int ret = imgChooser.showOpenDialog(null);
+		
+	    if(ret == JFileChooser.APPROVE_OPTION)
+	    {
+	        String filePath = imgChooser.getSelectedFile().getAbsolutePath();
+	        image_txf.setText(filePath);
+	    }
+	}
+	
+	private void addBook()
+	{
+		if(!checkValidity())
+		{
+			return;
+		}
+		
+		if(bm.existBook(isbn_txf.getText().trim()))
+		{
+		    JOptionPane.showMessageDialog(null, "이미 존재하는 도서");
+			return;
+		}
+		
+		Object[] datas = getData();
+		
+		if(bm.addBook(datas))
+		{
+		    JOptionPane.showMessageDialog(null, "도서 등록 성공");
+		    dispose();
+		}
+		else
+		{
+		    JOptionPane.showMessageDialog(null, "도서 등록 실패");
+		}
 	}
 	
 }

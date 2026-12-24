@@ -22,7 +22,6 @@ public class search_pane extends JPanel {
 	
 	public search_pane(String[] category) {
 		setBorder(new EmptyBorder(20, 0, 20, 0));
-		// TODO Auto-generated constructor stub
 		
 		setPreferredSize(new Dimension(950, 100));
 		setLayout(new BorderLayout(0, 0));

@@ -7,7 +7,9 @@ import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
+import java.awt.Image;
 
+import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -17,6 +19,8 @@ import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
 
+import model.user;
+
 public class userDetail_ui extends JFrame{
 	
 	private JTextField name_txf;
@@ -25,8 +29,10 @@ public class userDetail_ui extends JFrame{
 	private JTextField phone_txf;
 	private JTextField email_txf;
 	private JTextField isRent_txf;
+	private JTextField sex_txf;
+	private JLabel T_L_img_lab;
 	
-	public userDetail_ui() {
+	public userDetail_ui(user u) {
 		
 		getContentPane().setBackground(new Color(255, 255, 255));
 		
@@ -51,7 +57,7 @@ public class userDetail_ui extends JFrame{
 		T_L_img_pan.add(img_pan, BorderLayout.CENTER);
 		img_pan.setLayout(new BorderLayout(0, 0));
 		
-		JLabel T_L_img_lab = new JLabel("New label");
+		T_L_img_lab = new JLabel("이미지 없음");
 		T_L_img_lab.setHorizontalAlignment(SwingConstants.CENTER);
 		img_pan.add(T_L_img_lab, BorderLayout.CENTER);
 		
@@ -79,7 +85,7 @@ public class userDetail_ui extends JFrame{
 		T_R_info_pan.add(birth_txf);
 		birth_txf.setColumns(10);
 		
-		JTextField sex_txf = new JTextField();
+		sex_txf = new JTextField();
 		sex_txf.setFont(new Font("굴림", Font.PLAIN, 18));
 		sex_txf.setText("test");
 		T_R_info_pan.add(sex_txf);
@@ -137,11 +143,70 @@ public class userDetail_ui extends JFrame{
 		setSize(new Dimension(600, 400));
 		setLocationRelativeTo(null);
 		setVisible(true);
+		setData(u);
 	}
 	
-	public void setData(Object... data)
+	private void setData(user u)
 	{
-		
+	    if(u == null)
+	    {
+	        return;
+	    }
+
+	    id_txf.setText(String.valueOf(u.getId()));
+	    name_txf.setText(u.getName());
+	    birth_txf.setText(u.getBirth() != null ? u.getBirth().toString() : "");
+	    sex_txf.setText(u.getSex());
+	    phone_txf.setText(u.getPhone());
+
+	    email_txf.setText(u.getEmail());
+
+	    isRent_txf.setText(u.isRent() ? (u.getRent().isOverDue() ? "연체" : "대여중") : "미대여");
+
+	    String imagePath = u.getImage();
+	    
+	    System.out.println(u.getImage());
+
+	    if(imagePath != null && !imagePath.isBlank())
+	    {
+	        ImageIcon icon = new ImageIcon(imagePath);
+
+	        if(icon.getIconWidth() > 0)
+	        {
+	            int width = T_L_img_lab.getWidth();
+	            int height = T_L_img_lab.getHeight();
+
+	            if(width > 0 && height > 0)
+	            {
+	                Image image = icon.getImage().getScaledInstance(
+	                    width,
+	                    height,
+	                    Image.SCALE_SMOOTH
+	                );
+
+	                T_L_img_lab.setIcon(new ImageIcon(image));
+	                T_L_img_lab.setText("");
+	            }
+	        }
+	        else
+	        {
+	            T_L_img_lab.setIcon(null);
+	            T_L_img_lab.setText("이미지를 불러올 수 없습니다.");
+	        }
+	    }
+	    else
+	    {
+	        T_L_img_lab.setIcon(null);
+	        T_L_img_lab.setText("이미지 없음");
+	    }
+
+	    id_txf.setEditable(false);
+	    name_txf.setEditable(false);
+	    birth_txf.setEditable(false);
+	    sex_txf.setEditable(false);
+	    phone_txf.setEditable(false);
+	    email_txf.setEditable(false);
+	    isRent_txf.setEditable(false);
 	}
 	
 }

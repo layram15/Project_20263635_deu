@@ -5,9 +5,11 @@ import java.awt.Dimension;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
+import logic.bookManager;
 import logic.rentManager;
 import logic.userManager;
-import ui.book.bookselect_ui;
+import model.book;
+import model.user;
 
 import java.awt.Color;
 import java.awt.BorderLayout;
@@ -19,10 +21,16 @@ import javax.swing.SwingConstants;
 import java.awt.Font;
 import java.awt.GridBagLayout;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+
 import java.awt.GridBagConstraints;
 import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
 
 import javax.swing.JTextField;
 
@@ -39,10 +47,7 @@ public class rent_ui extends JPanel{
 	private JTextField R_name_txf;
 	private JTextField R_birth_txf;
 	private JTextField R_phone_txf;
-	
-	private bookselect_ui bs;
 
-	
 	public rent_ui(rentManager p_rm) {
 		
 		rm = p_rm;
@@ -177,13 +182,7 @@ public class rent_ui extends JPanel{
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				
-				if(bs == null || !bs.isDisplayable())
-				{
-					bs = new bookselect_ui(rm.getBM());
-				}
-				
-				bs.toFront();
+				searchBook();
 			}
 		});
 		L_btn_pan.add(search_book_btn);
@@ -314,7 +313,230 @@ public class rent_ui extends JPanel{
 		do_rent_btn.setBackground(new Color(255, 255, 255));
 		do_rent_btn.setFont(new Font("굴림", Font.BOLD, 20));
 		do_rent_btn.setPreferredSize(new Dimension(350, 60));
+		do_rent_btn.addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				
+				doRent();
+			}
+		});
 		R_btn_pan.add(do_rent_btn);
 		
 	}
+	
+	private boolean checkBookValidity()
+	{
+	    if(L_isbn_txf.getText().trim().isEmpty())
+	    {
+	        JOptionPane.showMessageDialog(this, "도서를 선택해주세요.");
+	        return false;
+	    }
+
+	    if(L_title_txf.getText().trim().isEmpty())
+	    {
+	        JOptionPane.showMessageDialog(this, "도서 제목이 비어 있습니다.");
+	        return false;
+	    }
+
+	    if(L_autor_txf.getText().trim().isEmpty())
+	    {
+	        JOptionPane.showMessageDialog(this, "저자 정보가 비어 있습니다.");
+	        return false;
+	    }
+
+	    if(L_pub_txf.getText().trim().isEmpty())
+	    {
+	        JOptionPane.showMessageDialog(this, "출판사 정보가 비어 있습니다.");
+	        return false;
+	    }
+
+	    return true;
+	}
+	
+	private Object[] getBookData()
+	{
+
+		Object[] datas = new Object[4];
+		
+		datas[0] = (String) L_isbn_txf.getText().trim();
+		datas[1] = (String) L_title_txf.getText().trim();
+		datas[2] = (String) L_autor_txf.getText().trim();
+		datas[3] = (String) L_pub_txf.getText().trim();
+		
+		return datas;
+	}
+	
+	private Object[] getUserData()
+	{
+	    Object[] datas = new Object[4];
+
+	    datas[0] = Integer.parseInt(R_id_txf.getText().trim());
+	    datas[1] = R_name_txf.getText().trim();
+	    datas[2] = R_birth_txf.getText().trim();
+	    datas[3] = R_phone_txf.getText().trim();
+
+	    return datas;
+	}
+	
+	
+	private boolean searchBook()
+	{
+		if(!checkBookValidity())
+		{
+			return false;
+		}
+		Object[] data = getBookData();
+		
+
+	    if(!rm.getBM().existBook((String) data[0]))
+	    {
+	        JOptionPane.showMessageDialog(this, "존재하지 않는 도서입니다.");
+	        return false;
+	    }
+		if(rm.getBM().isRent((String) data[0]))
+		{
+			JOptionPane.showMessageDialog(this, "대여중인 도서는 대여할 수 없습니다.");
+			return false;
+		}
+		if(rm.getBM().existBook((String) data[0]))
+		{
+			JOptionPane.showMessageDialog(this, "대여 가능한 도서 입니다.");
+			
+		}
+		return true;
+	}
+	
+	private boolean checkUserValidity()
+	{
+		String id = R_id_txf.getText().trim();
+	    String name = R_name_txf.getText().trim();
+	    String birth = R_birth_txf.getText().trim();
+	    String phone = R_phone_txf.getText().trim();
+	    
+	    if(id.isBlank())
+	    {
+	    	JOptionPane.showMessageDialog(this, "회원번호를 입력해주세요.");
+	    	R_id_txf.requestFocus();
+	    	return false;
+	    }
+
+	    if(name.isBlank() || !name.matches("[가-힣a-zA-Z]+"))
+	    {
+	        JOptionPane.showMessageDialog(this, "올바른 이름을 입력해주세요.");
+	        R_name_txf.requestFocus();
+	        return false;
+	    }
+	    
+	    if(birth.isBlank())
+	    {
+	        JOptionPane.showMessageDialog(this, "생년월일을 입력해주세요.");
+	        R_birth_txf.requestFocus();
+	        return false;
+	    }
+
+	    try
+	    {
+	    	LocalDate birthDate = LocalDate.parse(birth, DateTimeFormatter.ofPattern("uuuu-MM-dd")
+	                .withResolverStyle(ResolverStyle.STRICT));
+	        
+	        if(birthDate.isAfter(LocalDate.now()))
+	        {
+	            JOptionPane.showMessageDialog(this, "미래 날짜는 생년월일로 입력할 수 없습니다.");
+	            R_birth_txf.requestFocus();
+	            return false;
+	        }
+	    }
+	    catch(DateTimeParseException e)
+	    {
+	        JOptionPane.showMessageDialog(this, "생년월일을 yyyy-MM-dd 형식으로 입력해주세요.");
+	        R_birth_txf.requestFocus();
+	        return false;
+	    }
+
+	    if(phone.isBlank() || !phone.matches("01[0-9]-\\d{3,4}-\\d{4}"))
+	    {
+	        JOptionPane.showMessageDialog(this, "올바른 전화번호(ex. 010-1234-1234)를 입력해주세요.");
+	        R_phone_txf.requestFocus();
+	        return false;
+	    }
+	    
+	    if(!id.matches("[0-9]+"))
+	    {
+	        JOptionPane.showMessageDialog(this, "회원번호는 숫자만 입력해주세요.");
+	        R_id_txf.requestFocus();
+	        return false;
+	    }
+	    
+
+	    try
+	    {
+	    	int userId = Integer.parseInt(id);
+	    	if(userId <= 0)
+	    	{
+	    		JOptionPane.showMessageDialog(this, "회원번호는 양수만 입력해주세요.");
+	    		return false;
+	    	}
+	        
+	    }
+	    catch(NumberFormatException e)
+	    {
+	        JOptionPane.showMessageDialog(this, "회원번호가 올바른 범위를 벗어났습니다.");
+	        R_id_txf.requestFocus();
+	        return false;
+	    }
+
+	    return true;
+	}
+	
+	private void doRent()
+	{
+		if(!searchBook())
+		{
+			
+			return;
+		}
+		
+		if(!checkUserValidity())
+		{
+			return;
+		}
+		
+		Object[] data = getUserData();
+		
+		if(!rm.getUM().verifyUser((int)data[0],(String)data[1] ,(String)data[3] ))
+		{
+			JOptionPane.showMessageDialog(this, "존재하지 않는 회원입니다.");
+			return;
+		}
+		
+		book b = rm.getBM().getBook(L_isbn_txf.getText().trim());
+		int id = Integer.parseInt(R_id_txf.getText().trim());
+		user u = rm.getUM().getUser(id);
+		
+		if(u.isRent())
+		{
+			JOptionPane.showMessageDialog(this, "대여중인 회원입니다.");
+			return;
+
+		}
+		
+		int conf = JOptionPane.showConfirmDialog(this, "대여 하시겠습니까?", "대여 확인", JOptionPane.YES_NO_OPTION);
+		if(conf == JOptionPane.YES_OPTION)
+		{
+
+			if(rm.addRent(b, u))
+			{
+				JOptionPane.showMessageDialog(this, "대여 성공. 반납은 한달 후 입니다");
+				return;
+			}
+			else
+			{
+				JOptionPane.showMessageDialog(this, "대여 실패");
+				return;
+			}
+		}
+
+	}
+
 }

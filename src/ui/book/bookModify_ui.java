@@ -11,14 +11,23 @@ import java.awt.GridBagLayout;
 import javax.swing.border.EmptyBorder;
 import javax.swing.BoxLayout;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+
 import java.awt.GridBagConstraints;
 import java.awt.Insets;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
 import javax.swing.border.LineBorder;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import logic.bookManager;
+import model.book;
 
 import javax.swing.SwingConstants;
 import javax.swing.JButton;
+import javax.swing.JFileChooser;
+
 import java.awt.Font;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
@@ -31,10 +40,11 @@ public class bookModify_ui extends JFrame{
 	private JTextField prc_txf;
 	private JTextField link_txf;
 	private JTextField image_txf;
+	private JTextArea desc_txa;
 	
 	private bookManager bm;
 	
-	public bookModify_ui(bookManager p_bm) {
+	public bookModify_ui(bookManager p_bm, book b) {
 		
 		bm = p_bm;
 		
@@ -170,6 +180,14 @@ public class bookModify_ui extends JFrame{
 		
 		JButton srch_img_btn = new JButton("찾기");
 		srch_img_btn.setFont(new Font("굴림", Font.PLAIN, 18));
+		srch_img_btn.addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				
+				searchImage();
+			}
+		});
 		img_pan.add(srch_img_btn, BorderLayout.EAST);
 		
 		JPanel under_pan = new JPanel();
@@ -210,7 +228,7 @@ public class bookModify_ui extends JFrame{
 		gb_pan.add(desc_pan, gbc_desc_pan);
 		desc_pan.setLayout(new BorderLayout(0, 0));
 		
-		JTextArea desc_txa = new JTextArea();
+		desc_txa = new JTextArea();
 		desc_pan.add(desc_txa, BorderLayout.CENTER);
 		
 		JPanel btn_pan = new JPanel();
@@ -224,14 +242,172 @@ public class bookModify_ui extends JFrame{
 		modify_btn.setForeground(new Color(0, 0, 0));
 		modify_btn.setFont(new Font("굴림", Font.BOLD, 25));
 		modify_btn.setPreferredSize(new Dimension(150, 70));
+		modify_btn.addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				
+				approveModify(b);
+			}
+		});
 		btn_pan.add(modify_btn);
 		
 		JButton cancel_btn = new JButton("취소");
 		cancel_btn.setBackground(new Color(192, 192, 192));
 		cancel_btn.setFont(new Font("굴림", Font.BOLD, 25));
 		cancel_btn.setPreferredSize(new Dimension(150, 70));
+		cancel_btn.addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				
+				dispose();
+			}
+		});
 		btn_pan.add(cancel_btn);
+		setData(b);
 		setVisible(true);
+	}
+	
+	private boolean checkValidity()
+	{
+	    if(isbn_txf.getText().trim().isEmpty())
+	    {
+	        JOptionPane.showMessageDialog(this, "ISBN을 입력해주세요.");
+	        isbn_txf.requestFocus();
+	        return false;
+	    }
+
+	    if(title_txf.getText().trim().isEmpty())
+	    {
+	        JOptionPane.showMessageDialog(this, "도서 제목을 입력해주세요.");
+	        title_txf.requestFocus();
+	        return false;
+	    }
+
+	    if(aut_txf.getText().trim().isEmpty())
+	    {
+	        JOptionPane.showMessageDialog(this, "저자를 입력해주세요.");
+	        aut_txf.requestFocus();
+	        return false;
+	    }
+
+	    if(pub_txf.getText().trim().isEmpty())
+	    {
+	        JOptionPane.showMessageDialog(this, "출판사를 입력해주세요.");
+	        pub_txf.requestFocus();
+	        return false;
+	    }
+	    
+	    try
+	    {
+	        int price = Integer.parseInt(prc_txf.getText().trim());
+
+	        if(price < 0)
+	        {
+	            JOptionPane.showMessageDialog(this, "가격은 0 이상이어야 합니다.");
+	            prc_txf.requestFocus();
+	            return false;
+	        }
+	    }
+	    catch(NumberFormatException e)
+	    {
+	        JOptionPane.showMessageDialog(this, "가격은 정수로 입력해주세요.");
+	        prc_txf.requestFocus();
+	        return false;
+	    }
+	    
+	    return true;
+
+	}
+	
+	private void setData(book b)
+	{
+	    isbn_txf.setText(b.getIsbn());
+	    title_txf.setText(b.getTitle());
+	    aut_txf.setText(b.getAuthor());
+	    pub_txf.setText(b.getPub());
+	    prc_txf.setText(String.valueOf(b.getPrice()));
+	    link_txf.setText(b.getLink());
+	    image_txf.setText(b.getImage());
+	    desc_txa.setText(b.getDesc());
+
+	    isbn_txf.setEditable(false);
+	}
+	
+	private String nullIfEmpty(Object data)
+	{
+	    if(data == null || data.toString().trim().isEmpty())
+	        return null;
+
+	    return data.toString().trim();
+	}
+	
+	private Object[] getData()
+	{
+
+		Object[] datas = new Object[8];
+		
+		datas[0] = (String) isbn_txf.getText().trim();
+		datas[1] = (String) title_txf.getText().trim();
+		datas[2] = (String) aut_txf.getText().trim();
+		datas[3] = (String) pub_txf.getText().trim();
+		datas[4] = Integer.parseInt(prc_txf.getText().trim());
+		datas[5] = (String) link_txf.getText().trim();
+		datas[6] = (String) image_txf.getText().trim();
+		datas[7] = (String) desc_txa.getText().trim();
+		
+		return datas;
+	}
+	
+	private void approveModify(book BOOK)
+	{
+		if(checkValidity())
+		{
+			Object[] data = getData();
+			int rst = bm.updateBook(data);
+			if(rst > 0)
+			{
+			    JOptionPane.showMessageDialog(this, "수정 성공");
+		        BOOK.setTitle((String)data[1]);
+		        BOOK.setAuthor((String)data[2]);
+		        BOOK.setPub((String)data[3]);
+		        BOOK.setPrice((int)data[4]);
+		        BOOK.setLink(nullIfEmpty((String)data[5]));
+		        BOOK.setImage(nullIfEmpty((String)data[6]));
+		        BOOK.setDesc(nullIfEmpty((String)data[7]));
+			    dispose();
+			}
+			else if(rst == 0)
+			{
+			    JOptionPane.showMessageDialog(this, "변경된 내용이 없습니다.");
+			}
+			else
+			{
+			    JOptionPane.showMessageDialog(this, "DB 수정 중 오류가 발생했습니다.");
+			}
+		}
+		else
+		{
+			return;
+		}
+		
+	}
+	
+	private void searchImage()
+	{
+		JFileChooser imgChooser = new JFileChooser();
+		FileNameExtensionFilter file_filter = new FileNameExtensionFilter("All Images", "jpg", "jpeg",
+				"png", "gif");
+		imgChooser.setFileFilter(file_filter);
+		
+		int ret = imgChooser.showOpenDialog(this);
+		
+	    if(ret == JFileChooser.APPROVE_OPTION)
+	    {
+	        String filePath = imgChooser.getSelectedFile().getAbsolutePath();
+	        image_txf.setText(filePath);
+	    }
 	}
 
 }

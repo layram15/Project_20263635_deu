@@ -7,11 +7,23 @@ import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
 import logic.rentManager;
+import model.rent;
+import model.user;
+
 import java.awt.GridBagLayout;
 import java.awt.GridBagConstraints;
 import java.awt.Color;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+
 import java.awt.Insets;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
+
 import javax.swing.border.LineBorder;
 import javax.swing.SwingConstants;
 import java.awt.Font;
@@ -134,17 +146,138 @@ public class book_return_ui extends JPanel {
 		C_main_pan.add(C_under_pan);
 		C_under_pan.setLayout(new BorderLayout(0, 0));
 		
-		JButton btnNewButton = new JButton("대여중인 도서 확인");
-		btnNewButton.setFont(new Font("굴림", Font.BOLD, 22));
-		btnNewButton.setBackground(new Color(255, 255, 255));
-		btnNewButton.setPreferredSize(new Dimension(350, 80));
-		C_under_pan.add(btnNewButton, BorderLayout.SOUTH);
+		JButton return_btn = new JButton("반납 확인");
+		return_btn.setFont(new Font("굴림", Font.BOLD, 22));
+		return_btn.setBackground(new Color(255, 255, 255));
+		return_btn.setPreferredSize(new Dimension(350, 80));
+		return_btn.addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				
+				if(rentReturn())
+				{
+					JOptionPane.showMessageDialog(null, "반납 성공");
+					return;
+				}
+				
+				JOptionPane.showMessageDialog(null, "반납 실패");
+			}
+		});
+		C_under_pan.add(return_btn, BorderLayout.SOUTH);
 		
 		JPanel empty_pan = new JPanel();
 		empty_pan.setBorder(new EmptyBorder(0, 100, 0, 100));
 		base_pan.add(empty_pan, BorderLayout.EAST);
 		
 
+	}
+	
+	private boolean checkUserValidity()
+	{
+		String id = C_id_txf.getText().trim();
+	    String name = C_name_txf.getText().trim();
+	    String phone = C_phone_txf.getText().trim();
+	    
+	    if(id.isBlank())
+	    {
+	    	JOptionPane.showMessageDialog(this, "회원번호를 입력해주세요.");
+	    	C_id_txf.requestFocus();
+	    	return false;
+	    }
+
+	    if(name.isBlank() || !name.matches("[가-힣a-zA-Z]+"))
+	    {
+	        JOptionPane.showMessageDialog(this, "올바른 이름을 입력해주세요.");
+	        C_name_txf.requestFocus();
+	        return false;
+	    }
+	    
+
+	    if(phone.isBlank() || !phone.matches("01[0-9]-\\d{3,4}-\\d{4}"))
+	    {
+	        JOptionPane.showMessageDialog(this, "올바른 전화번호(ex. 010-1234-1234)를 입력해주세요.");
+	        C_phone_txf.requestFocus();
+	        return false;
+	    }
+	    
+	    if(!id.matches("[0-9]+"))
+	    {
+	        JOptionPane.showMessageDialog(this, "회원번호는 숫자만 입력해주세요.");
+	        C_id_txf.requestFocus();
+	        return false;
+	    }
+	    
+
+	    try
+	    {
+	    	int userId = Integer.parseInt(id);
+	    	if(userId <= 0)
+	    	{
+	    		JOptionPane.showMessageDialog(this, "회원번호는 양수만 입력해주세요.");
+	    		return false;
+	    	}
+	        
+	    }
+	    catch(NumberFormatException e)
+	    {
+	        JOptionPane.showMessageDialog(this, "회원번호가 올바른 범위를 벗어났습니다.");
+	        C_id_txf.requestFocus();
+	        return false;
+	    }
+
+	    return true;
+	}
+	
+	private Object[] getData()
+	{
+	    Object[] datas = new Object[3];
+
+	    datas[0] = Integer.parseInt(C_id_txf.getText().trim());
+	    datas[1] = C_name_txf.getText().trim();
+	    datas[2] = C_phone_txf.getText().trim();
+
+	    return datas;
+	}
+	
+	private boolean rentReturn()
+	{
+		if(!checkUserValidity())
+		{
+			return false;
+		}
+		
+		Object[] data = getData();
+		
+		if(!rm.getUM().verifyUser((int) data[0],(String) data[1] ,(String) data[2] ))
+		{
+	        JOptionPane.showMessageDialog(this, "존재하지 않는 회원 입니다.");
+			return false;
+		}
+		
+		user u = rm.getUM().getUser((int)data[0]);
+		
+		if(!u.isRent())
+		{
+	        JOptionPane.showMessageDialog(this, "대여중인 회원이 아닙니다.");
+			return false;
+		}
+		
+		rent r = u.getRent();
+		
+		if(r == null)
+		{
+		    JOptionPane.showMessageDialog(this, "대여 정보를 찾을 수 없습니다.");
+		    return false;
+		}
+		
+		int conf = JOptionPane.showConfirmDialog(this, "대여중인 도서를 반납하시겠습니까?", "반납 확인", JOptionPane.YES_NO_OPTION);
+		if(conf == JOptionPane.YES_OPTION)
+		{
+			return rm.rentReturn(r);
+		}
+		
+		return false;
 	}
 
 }

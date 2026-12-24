@@ -1,23 +1,22 @@
 package model;
 
 public class book {
-	
-	private String isbn;//식별자
-	private String title;//제목
-	private String author;//저자
-	private String pub;//출판사
-	private int price;//가격
-	private String link;//관련링크
-	private String image;//이미지,필수아님
-	private String desc;//설명,필수아님
-	private boolean pre;//존재하나?
-	
-	private boolean is_rent;//지금 렌트하고 있는가
-	private rent cur_rent;//렌트 중이라면 그 렌트는 무엇인가//렌트 객체가 아닌 렌트식별자로 교체 검토
-	
+
+	private String isbn;
+	private String title;
+	private String author;
+	private String pub;
+	private int price;
+	private String link;
+	private String image;
+	private String desc;
+	private boolean pre;
+	private boolean is_rent;
+	private rent cur_rent;
+
 	public book(String p_isbn, String p_title, String p_autor,
 			String p_pub, int p_price, String p_link, String p_image, String p_desc) {
-		// TODO Auto-generated constructor stub
+
 		isbn = p_isbn;
 		title = p_title;
 		author = p_autor;
@@ -26,13 +25,21 @@ public class book {
 		link = p_link;
 		image = p_image;
 		desc = p_desc;
+
 		pre = true;
 	}
-	
-	public void setRent(rent p_rent)
-	{
+
+	public void setRent(rent p_rent) {
 		cur_rent = p_rent;
 		is_rent = true;
+	}
+	
+	public void rentReturn(boolean b)
+	{
+		if(b)
+		{
+			is_rent = false;
+		}
 	}
 
 	public String getIsbn() {
@@ -79,7 +86,53 @@ public class book {
 		return is_rent;
 	}
 	
+	public void returnBook()
+	{
+	    cur_rent = null;
+	    is_rent = false;
+	}
 	
+	public void disable()
+	{
+	    pre = false;
+	}
 	
+	public void undoDisable()
+	{
+		pre = true;
+	}
 
+	public void setTitle(String title) {
+		this.title = title;
+	}
+
+	public void setAuthor(String author) {
+		this.author = author;
+	}
+
+	public void setPub(String pub) {
+		this.pub = pub;
+	}
+
+	public void setPrice(int price) {
+		this.price = price;
+	}
+
+	public void setLink(String link) {
+		this.link = link;
+	}
+
+	public void setImage(String image) {
+		this.image = image;
+	}
+
+	public void setDesc(String desc) {
+		this.desc = desc;
+	}
+
+	public void setCur_rent(rent cur_rent) {
+		this.cur_rent = cur_rent;
+	}
+	
+	
 }
